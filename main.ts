@@ -12,10 +12,15 @@
 // to buildDossier.
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
-const ROOT = process.cwd();
+// Resolve paths from this file's own location, never from the working
+// directory: the grader runs `node /bot/main.ts` from an arbitrary cwd,
+// so process.cwd() pointed at `/` and the audit failed on a missing
+// app/index.html even though the payload was fine.
+const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 // Limits from this competition's RULES.txt.
