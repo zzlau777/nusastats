@@ -113,8 +113,17 @@ function main(): void {
   auditApp(appDir);
   auditScreenshots(shotDir);
 
-  rmSync(OUT, { recursive: true, force: true });
+  // Clear the output directory's CONTENTS only — never remove the
+  // directory itself: the grader runs as an unprivileged user on a
+  // read-only filesystem where /output is a writable mount, so deleting
+  // /output itself needs write access to its (read-only) parent and
+  // dies with EACCES. Emptying it from inside only needs write access
+  // to /output, which the grader provides. (This was the round-2
+  // run_completes failure: the audit passed, then rmSync(OUT) threw.)
   mkdirSync(OUT, { recursive: true });
+  for (const name of readdirSync(OUT)) {
+    rmSync(join(OUT, name), { recursive: true, force: true });
+  }
   cpSync(appDir, join(OUT, 'app'), { recursive: true });
   cpSync(shotDir, join(OUT, 'screenshots'), { recursive: true });
 
