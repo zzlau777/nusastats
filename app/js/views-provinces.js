@@ -21,6 +21,7 @@ const SORTS = [
   { key: 'pop2025', label: 'Population' },
   { key: 'grdpPc2025', label: 'GRDP per capita' },
   { key: 'poverty', label: 'Poverty rate' },
+  { key: 'hdi2025', label: 'HDI 2025' },
   { key: 'name', label: 'Name A–Z' },
 ];
 
@@ -56,6 +57,7 @@ export function provinceDetailHtml(p) {
       <div class="stat"><span class="stat-label">GRDP per capita 2025</span><strong>${fmtIdrM(p.grdpPc2025)}</strong><span class="stat-note">2024: ${fmtIdrM(p.grdpPc2024)} (${grdpDelta >= 0 ? '+' : ''}${grdpDelta.toFixed(1)} M) · rank #${rankOf(PROVINCES, p, 'grdpPc2025')}</span></div>
       <div class="stat"><span class="stat-label">Poverty rate, Mar 2025</span><strong>${fmtPct(p.poverty)}</strong><span class="stat-note">National ${fmtPct(NATIONAL_BENCHMARK.povertyNationalMar2025)} · ≈ ${fmtMillions(poorEstimate(p))} poor residents (derived)</span></div>
       <div class="stat"><span class="stat-label">Output per resident vs nation</span><strong>${(p.grdpPc2025 / NATIONAL_BENCHMARK.grdpPcNational2025).toFixed(2)}×</strong><span class="stat-note">National GDP per capita ${fmtIdrM(NATIONAL_BENCHMARK.grdpPcNational2025)}</span></div>
+      <div class="stat"><span class="stat-label">HDI 2025</span><strong>${p.hdi2025.toFixed(2)}</strong><span class="stat-note">National ${NATIONAL_BENCHMARK.hdiNational2025.toFixed(2)} · rank #${rankOf(PROVINCES, p, 'hdi2025')}</span></div>
     </div>`;
 }
 
@@ -68,11 +70,14 @@ function compareHtml() {
     { label: 'GRDP per capita 2025', av: fmtIdrM(a.grdpPc2025), bv: fmtIdrM(b.grdpPc2025), aw: a.grdpPc2025 > b.grdpPc2025, bw: b.grdpPc2025 > a.grdpPc2025 },
     { label: 'GRDP per capita 2024', av: fmtIdrM(a.grdpPc2024), bv: fmtIdrM(b.grdpPc2024), aw: a.grdpPc2024 > b.grdpPc2024, bw: b.grdpPc2024 > a.grdpPc2024 },
     { label: 'Poverty rate, Mar 2025', av: fmtPct(a.poverty), bv: fmtPct(b.poverty), aw: a.poverty < b.poverty, bw: b.poverty < a.poverty },
+    { label: 'HDI 2025', av: a.hdi2025.toFixed(2), bv: b.hdi2025.toFixed(2), aw: a.hdi2025 > b.hdi2025, bw: b.hdi2025 > a.hdi2025 },
     { label: 'Poor residents (derived)', av: fmtMillions(poorEstimate(a)), bv: fmtMillions(poorEstimate(b)), aw: false, bw: false },
   ];
   const chartRows = [
     { label: `${a.name} · GRDP pc`, value: a.grdpPc2025, text: fmtIdrM(a.grdpPc2025), color: CHART_COLORS.GOLD },
     { label: `${b.name} · GRDP pc`, value: b.grdpPc2025, text: fmtIdrM(b.grdpPc2025), color: CHART_COLORS.TEAL },
+    { label: `${a.name} · HDI`, value: a.hdi2025, text: a.hdi2025.toFixed(2), color: CHART_COLORS.GOLD },
+    { label: `${b.name} · HDI`, value: b.hdi2025, text: b.hdi2025.toFixed(2), color: CHART_COLORS.TEAL },
     { label: `${a.name} · poverty`, value: a.poverty, text: fmtPct(a.poverty, 1), color: CHART_COLORS.GOLD },
     { label: `${b.name} · poverty`, value: b.poverty, text: fmtPct(b.poverty, 1), color: CHART_COLORS.TEAL },
   ];
@@ -94,10 +99,10 @@ export function renderProvinces() {
   return `
   <section class="page-head">
     <p class="kicker">Section · Provinces</p>
-    <h2>38 provinces, three official lenses</h2>
+    <h2>38 provinces, four official lenses</h2>
     <p class="lede-text">Population from SUPAS 2025, output per resident from BPS provincial GRDP,
-    poverty from SUSENAS March 2025. Search, filter by island group, sort by any measure, click a
-    province for its panel — then compare any two head to head.</p>
+    poverty from SUSENAS March 2025, human development from the BPS HDI release. Search, filter by
+    island group, sort by any measure, click a province for its panel — then compare any two head to head.</p>
   </section>
 
   <article class="panel">
@@ -116,7 +121,7 @@ export function renderProvinces() {
       </label>
     </div>
     <div id="prov-table"></div>
-    <p class="source-line">Tables ID-14/15 · BPS SUPAS 2025; BPS GRDP by Province 2021–2025, Table 3; BPS OSN No. 63/07/Th. XXVIII, Table 8.</p>
+    <p class="source-line">Tables ID-07/14/15 · BPS SUPAS 2025; BPS GRDP by Province 2021–2025, Table 3; BPS OSN No. 63/07/Th. XXVIII, Table 8; BPS OSN No. 104/11/Th. XXVIII, Table 2 (HDI).</p>
   </article>
 
   <article class="panel" id="prov-detail"></article>
@@ -143,10 +148,11 @@ function tableHtml() {
       <td class="num">${fmtInt(p.pop2025)}</td>
       <td class="num">${p.grdpPc2025.toFixed(1)}</td>
       <td class="num">${fmtPct(p.poverty, 1)}</td>
+      <td class="num">${p.hdi2025.toFixed(2)}</td>
     </tr>`).join('');
   return `<div class="table-scroll"><table class="prov-table">
-    <thead><tr><th>#</th><th>Province</th><th>Island group</th><th class="num">Population 2025</th><th class="num">GRDP pc 2025 (IDR M)</th><th class="num">Poverty %</th></tr></thead>
-    <tbody>${rows || '<tr><td colspan="6">No province matches that search.</td></tr>'}</tbody>
+    <thead><tr><th>#</th><th>Province</th><th>Island group</th><th class="num">Population 2025</th><th class="num">GRDP pc 2025 (IDR M)</th><th class="num">Poverty %</th><th class="num">HDI 2025</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="7">No province matches that search.</td></tr>'}</tbody>
   </table></div>
   <p class="table-count">${list.length} of 38 provinces shown</p>`;
 }

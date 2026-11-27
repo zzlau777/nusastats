@@ -59,6 +59,69 @@ export const GDP_SECTORS_2025 = [
   { name: 'All other sectors (11)', share: 30.08, growth: null },
 ];
 
+// GDP by expenditure, full-year 2025, current prices: share of GDP and
+// real growth. BPS OSN No. 18/02/Th. XXIX (5 Feb 2026). Household
+// consumption was the largest source of growth (2.62 of the 5.11 points);
+// exports of goods and services were the fastest-growing component.
+export const GDP_EXPENDITURE_2025 = [
+  { name: 'Household consumption', share: 53.88, growth: 4.98 },
+  { name: 'Gross fixed capital formation', share: 28.77, growth: 5.09 },
+  { name: 'Government consumption', share: null, growth: 4.55 },
+  { name: 'Exports of goods & services', share: null, growth: 7.03 },
+];
+
+// What Indonesia sells to the world: merchandise exports by sector,
+// full-year 2025, percent of total exports (US$282.91 billion).
+// BPS trade release, 2 Feb 2026. Non-oil exports were US$269.84 billion
+// (+7.66%); oil & gas exports US$13.07 billion (−17.69%).
+export const EXPORT_STRUCTURE_2025 = [
+  { name: 'Manufacturing', share: 80.27 },
+  { name: 'Mining & other', share: 12.67 },
+  { name: 'Oil & gas', share: 4.62 },
+  { name: 'Agriculture', share: 2.43 },
+];
+export const EXPORTS_NON_OIL_2025_USD_BN = 269.84;
+export const EXPORTS_OIL_GAS_2025_USD_BN = 13.07;
+
+// Anatomy of December 2025 inflation (year on year, percent). BPS CPI
+// release (Berita Resmi Statistik, 5 Jan 2026): the food, beverages &
+// tobacco group rose 4.58% and contributed 1.33 of the 2.92 headline
+// points — the largest group contribution; gold jewellery was the
+// single largest contributing commodity of 2025.
+export const CPI_ANATOMY_DEC_2025 = [
+  { name: 'Volatile food component', value: 6.21 },
+  { name: 'Food, beverages & tobacco group', value: 4.58 },
+  { name: 'Headline CPI', value: 2.92 },
+  { name: 'Core component', value: 2.38 },
+  { name: 'Administered prices component', value: 1.93 },
+];
+
+// The labour market in August 2025 — Sakernas, BPS Official Statistics
+// News No. 103/11/Th. XXVIII (5 Nov 2025). Employment by sector is from
+// the companion BPS Labour Market Indicators publication, August 2025;
+// "all other sectors" is the residual of the three published shares.
+export const LABOUR_AUG_2025 = {
+  labourForceM: 154.00,
+  employedM: 146.54,
+  participationPct: 70.59,
+  participationMenPct: 84.40,
+  participationWomenPct: 56.63,
+  unemploymentPct: 4.85,
+  unemployedM: 7.46,
+  averageWageIdrM: 3.33,
+  wageGrowthPct: 1.94,
+  formalSharePct: 42.20,
+  informalSharePct: 57.80,
+  youthUnemploymentPct: 16.89,
+  partTimeSharePct: 24.77,
+  sectors: [
+    { name: 'Agriculture, forestry & fishing', share: 28.15 },
+    { name: 'Wholesale & retail trade, vehicle repair', share: 18.73 },
+    { name: 'Manufacturing', share: 13.86 },
+    { name: 'All other sectors (residual)', share: 39.26 },
+  ],
+};
+
 // Headline indicators for the Overview KPI rail. `series` feeds the
 // sparkline; `note` is the dated context printed under the value.
 export const HEADLINES = [
@@ -67,7 +130,7 @@ export const HEADLINES = [
   { id: 'growth', label: 'Economic growth', value: '+5.11%', sub: '2025, year on year', series: GDP_GROWTH_PCT, years: YEARS_2015_2025, note: 'Q4 2025 grew 5.39% y/y; Q1 2026 5.61%' },
   { id: 'inflation', label: 'Inflation', value: '3.2%', sub: 'October 2026, year on year', series: INFLATION_DEC_PCT, years: YEARS_2015_2025, note: 'Sparkline: December rate; Dec 2025 was 2.92%' },
   { id: 'poverty', label: 'Poverty rate', value: '8.07%', sub: 'March 2026 · 22.93 million people', series: POVERTY_MARCH_PCT, years: YEARS_2015_2025, note: 'Sparkline: March rate; Mar 2025 was 8.47%' },
-  { id: 'unemployment', label: 'Unemployment (TPT)', value: '4.76%', sub: 'February 2025 · 7.28 million people', series: UNEMPLOYMENT_FEB_PCT, years: YEARS_2015_2025, note: 'August 2025: 4.85%; informal work 59.4% of jobs' },
+  { id: 'unemployment', label: 'Unemployment (TPT)', value: '4.76%', sub: 'February 2025 · 7.28 million people', series: UNEMPLOYMENT_FEB_PCT, years: YEARS_2015_2025, note: 'August 2025: 4.85%; informal work 57.80% of jobs' },
   { id: 'hdi', label: 'Human Development Index', value: '76.59', sub: '2026 · high category', series: HDI_INDEX, years: HDI_YEARS, note: 'Life expectancy 74.47 years (2025)' },
   { id: 'trade', label: 'Trade surplus', value: 'US$41.1 bn', sub: '2025 · 68 straight monthly surpluses', series: TRADE_BALANCE_USD_BN, years: TRADE_YEARS, note: 'Exports US$282.9 bn, imports US$241.9 bn' },
 ];

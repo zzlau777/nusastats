@@ -1,6 +1,6 @@
 // NusaStats — province dataset for all 38 Indonesian provinces.
 //
-// Three BPS (Statistics Indonesia) series joined on the province:
+// Four BPS (Statistics Indonesia) series joined on the province:
 //   pop2025    — residents counted by the 2025 Intercensal Population Survey
 //                (SUPAS 2025), persons.
 //   grdpPc2025 — GRDP per capita at current market prices, 2025 (very
@@ -18,6 +18,7 @@ export const PROVINCE_FIELDS = {
   pop2025: 'Population, SUPAS 2025 (persons)',
   grdpPc2025: 'GRDP per capita 2025 (million IDR)',
   poverty: 'Poverty rate, March 2025 (%)',
+  hdi2025: 'Human Development Index 2025',
 };
 
 export const PROVINCES = [
@@ -61,12 +62,29 @@ export const PROVINCES = [
   { id: 'papeg', name: 'Highland Papua', capital: 'Wamena', island: 'Papua', pop2025: 1486352, grdpPc2025: 19.111, grdpPc2024: 18.105, poverty: 30.03 },
 ];
 
+// Human Development Index (IPM) by province, 2025. Source: BPS Official
+// Statistics News No. 104/11/Th. XXVIII (5 Nov 2025), Table 2. Three
+// provinces rate "very high" (Jakarta, Yogyakarta, Riau Islands); only
+// Highland Papua is still "low". Joined onto each province below.
+export const HDI_2025 = {
+  aceh: 76.23, sumut: 76.47, sumbar: 77.27, riau: 76.31, jambi: 75.13,
+  sumsel: 74.76, bengkulu: 75.68, lampung: 73.98, babel: 75.26, kepri: 80.53,
+  jakarta: 85.05, jabar: 75.90, jateng: 74.77, yogyakarta: 82.48, jatim: 76.13,
+  banten: 77.25, bali: 79.37, ntb: 73.97, ntt: 69.89, kalbar: 72.09,
+  kalteng: 74.86, kalsel: 76.10, kaltim: 79.39, kaltara: 74.04, sulut: 76.32,
+  sulteng: 72.82, sulsel: 75.92, sultra: 74.25, gorontalo: 72.62, sulbar: 71.16,
+  maluku: 74.09, malut: 72.52, pabar: 68.48, pabd: 70.55, papua: 74.69,
+  pasel: 69.54, pateng: 60.64, papeg: 54.91,
+};
+for (const p of PROVINCES) p.hdi2025 = HDI_2025[p.id];
+
 export const ISLANDS = ['All islands', 'Sumatra', 'Java', 'Bali & Nusa Tenggara', 'Kalimantan', 'Sulawesi', 'Maluku', 'Papua'];
 
 export const NATIONAL_BENCHMARK = {
   popTotal2025: 284667253, // SUPAS 2025 count summed over the 38 provinces
   grdpPcNational2025: 83.7, // GDP per capita 2025, million IDR (BPS)
   povertyNationalMar2025: 8.47,
+  hdiNational2025: 75.90, // BPS IPM 2025
 };
 
 export function provinceById(id) {

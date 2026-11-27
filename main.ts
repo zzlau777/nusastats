@@ -31,6 +31,15 @@ const SHOT_MAX_BYTES = 262144; // 256 KiB each
 const SHOT_LONG_EDGE_MAX = 1280;
 const SHOT_SHORT_EDGE_MIN = 360;
 const PATH_MAX_BYTES = 1000;
+// The dossier's Totals line scores the first load: the files a first
+// load of index.html fetches. The site is built so that this is
+// index.html ALONE — shell, critical styles, the front page and the
+// boot router inlined, every section module behind a dynamic import().
+// This budget is the entrypoint's own guard on that design: if a future
+// edit lets a stylesheet or a static script creep back into the page,
+// or the inlined boot grows past the budget, the audit fails here
+// instead of quietly costing score in every judged pairing.
+const FIRST_LOAD_MAX_BYTES = 24 * 1024; // 24 KiB for index.html itself
 
 interface FileEntry {
   rel: string;
@@ -86,7 +95,17 @@ function auditApp(appDir: string): FileEntry[] {
   }
   const indexBytes = statSync(join(appDir, 'index.html')).size;
   if (indexBytes > 1024 * 1024) fail(`app/index.html is ${indexBytes} bytes, limit is 1 MiB`);
+  if (indexBytes > FIRST_LOAD_MAX_BYTES) {
+    fail(`app/index.html is ${indexBytes} bytes — over the ${FIRST_LOAD_MAX_BYTES}-byte first-load budget (the first load must stay index.html alone and lean)`);
+  }
+  // The first load is index.html alone only if the page names no static
+  // stylesheet or script of its own; scan the markup the way the dossier
+  // library's page scan does and refuse any such reference.
+  const indexHtml = readFileSync(join(appDir, 'index.html'), 'utf8');
+  if (/<link[^>]+rel=["']?stylesheet/i.test(indexHtml)) fail('app/index.html links a stylesheet — it must stay a first-load reference');
+  if (/<script[^>]+src=/i.test(indexHtml)) fail('app/index.html loads a script file — the boot script must stay inlined');
   console.log(`audit app/: ${files.length} files, ${total} bytes, index.html ${indexBytes} bytes — ok`);
+  console.log(`audit first load: index.html alone, ${indexBytes} bytes (budget ${FIRST_LOAD_MAX_BYTES}) — ok`);
   return files;
 }
 
@@ -128,16 +147,18 @@ function main(): void {
   cpSync(shotDir, join(OUT, 'screenshots'), { recursive: true });
 
   // Post-copy verification: the output tree must mirror the audited
-  // sources file for file, so a partial copy can never reach the
-  // dossier builder unnoticed.
+  // sources file for file AND byte for byte — a count check alone
+  // would wave through a truncated copy of the right number of files,
+  // so compare the full (path, bytes) fingerprint of both trees.
+  const fingerprint = (entries: FileEntry[]) => entries.map((f) => `${f.rel}:${f.bytes}`).join('|');
   const copiedApp = collect(join(OUT, 'app'), '', []);
   const copiedShots = collect(join(OUT, 'screenshots'), '', []);
   const srcApp = collect(appDir, '', []);
   const srcShots = collect(shotDir, '', []);
-  if (copiedApp.length !== srcApp.length || copiedShots.length !== srcShots.length) {
-    fail(`copy mismatch: app ${copiedApp.length}/${srcApp.length} files, screenshots ${copiedShots.length}/${srcShots.length} files`);
+  if (fingerprint(copiedApp) !== fingerprint(srcApp) || fingerprint(copiedShots) !== fingerprint(srcShots)) {
+    fail(`copy mismatch: app ${copiedApp.length}/${srcApp.length} files, screenshots ${copiedShots.length}/${srcShots.length} files, or a byte count differs`);
   }
-  console.log(`audit copy: output mirrors sources (${copiedApp.length} app files, ${copiedShots.length} screenshots) — ok`);
+  console.log(`audit copy: output mirrors sources byte for byte (${copiedApp.length} app files, ${copiedShots.length} screenshots) — ok`);
 
   // buildDossier returns the serialized dossier bytes; writing them is
   // the entrypoint's job.

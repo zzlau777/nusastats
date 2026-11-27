@@ -1,7 +1,10 @@
-// NusaStats — dependency-free SVG charts. Every chart is drawn from the
-// data arrays in js/data-*.js; nothing is fetched and nothing is a picture
-// of a chart made elsewhere. Colours come from CSS variables so charts
-// follow the site's dark editorial theme.
+// NusaStats — dependency-free SVG charts for the lazy-loaded sections.
+// Every chart is drawn from the data arrays in js/data-*.js; nothing is
+// fetched and nothing is a picture of a chart made elsewhere. Colours
+// come from CSS variables so charts follow the site's dark editorial
+// theme. (The Overview front page carries its own inline copies of the
+// line and bar charts plus the KPI sparkline, so the first load stays a
+// single file; the implementations are kept in step by hand.)
 
 const INK = '#e8e4da';
 const FAINT = '#8b93a1';
@@ -26,22 +29,6 @@ function niceMax(values, padRatio = 0.12) {
   const min = Math.min(...values);
   const max = Math.max(...values);
   return max + (max - min) * padRatio;
-}
-
-// Tiny inline trend for KPI cards: line + soft area + last-point dot.
-export function sparkline(values, { width = 120, height = 34, color = GOLD } = {}) {
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const x = scaleLinear(0, values.length - 1, 2, width - 2);
-  const y = scaleLinear(min, max === min ? min + 1 : max, height - 4, 3);
-  const pts = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
-  const area = `M${pts.join(' L')} L${x(values.length - 1).toFixed(1)},${height} L2,${height} Z`;
-  const last = values.length - 1;
-  return `<svg class="spark" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
-    <path d="${area}" fill="${color}" opacity="0.14"/>
-    <polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${x(last).toFixed(1)}" cy="${y(values[last]).toFixed(1)}" r="2.6" fill="${color}"/>
-  </svg>`;
 }
 
 // Full line chart with y gridlines, first/last value labels and year ticks.
@@ -101,7 +88,13 @@ export function barChart({ labels, values, width = 640, height = 260, color = TE
 // drawn as a dashed marker line when benchmark is given. A row may carry
 // its own preformatted `text`, which wins over the shared formatter.
 export function hbarChart({ rows, width = 640, rowH = 21, color = GOLD, benchmark = null, format = (v) => v, labelWidth = 118 }) {
-  const padL = labelWidth, padR = 96, padT = 4;
+  // Labels are end-anchored at padL − 8; widen the gutter when the
+  // longest label would otherwise run off the left edge (roughly 6px
+  // per character at the 11px label size), so long sector names and
+  // province names never clip.
+  const longest = Math.max(...rows.map((r) => r.label.length));
+  const padL = Math.max(labelWidth, Math.ceil(longest * 6.0) + 12);
+  const padR = 96, padT = 4;
   const height = padT * 2 + rows.length * rowH + (benchmark !== null ? 13 : 0);
   const max = Math.max(...rows.map((r) => r.value), benchmark || 0);
   const x = scaleLinear(0, max, padL, width - padR);

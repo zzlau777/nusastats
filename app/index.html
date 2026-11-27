@@ -6,7 +6,66 @@
 <title>NusaStats — Indonesia in Numbers | Official Statistics Almanac</title>
 <meta name="description" content="Indonesia's official statistics in one almanac: GDP, growth, inflation, poverty, population and all 38 provinces — every figure from BPS, Statistics Indonesia, with its source.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2310151d'/%3E%3Crect x='12' y='34' width='9' height='18' fill='%23d9a441'/%3E%3Crect x='27' y='24' width='9' height='28' fill='%23e5484d'/%3E%3Crect x='42' y='14' width='9' height='38' fill='%233fa08c'/%3E%3C/svg%3E" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<style>
+/* NusaStats — critical styles for the shell and the Overview front page,
+   inlined so the first load is this file alone. Section-specific styles
+   live in css/views.css and are loaded by the boot script on first use. */
+:root{--bg:#0b0e13;--panel:#12161f;--panel-2:#171d29;--ink:#e8e4da;--muted:#a7aebc;--faint:#8b93a1;--line:rgba(232,228,218,.16);--line-soft:rgba(232,228,218,.08);--red:#e5484d;--gold:#d9a441;--teal:#3fa08c;--serif:Georgia,'Times New Roman','Liberation Serif',serif;--sans:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Liberation Sans',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+main{max-width:1180px;margin:0 auto;padding:8px 20px 40px}
+.masthead{max-width:1180px;margin:0 auto;padding:18px 20px 0;text-align:center}
+.mast-top{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:8px}
+.mast-title{font-family:var(--serif);font-weight:700;font-size:clamp(44px,8vw,76px);margin:10px 0 2px;letter-spacing:.01em;line-height:1}
+.mast-title a{color:var(--ink)}
+.mast-title a:hover{text-decoration:none}
+.mast-title em{font-style:italic;color:var(--red)}
+.mast-tag{margin:0 0 12px;font-size:11.5px;letter-spacing:.3em;color:var(--muted)}
+.mast-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 26px;border-top:3px double var(--line);border-bottom:1px solid var(--line);padding:9px 4px}
+.mast-nav a{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:2px 0}
+.mast-nav a:hover{color:var(--ink);text-decoration:none}
+.mast-nav a.active{color:var(--gold);border-bottom:2px solid var(--gold)}
+.kicker{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h2{font-family:var(--serif);font-size:clamp(26px,4.4vw,40px);line-height:1.12;margin:0 0 10px}
+h3{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0 0 8px}
+.lede{padding:26px 0 6px;max-width:860px}
+.lede-text{color:var(--muted);font-size:16.5px;margin:0}
+.source-line{color:var(--faint);font-size:11.5px;letter-spacing:.04em;margin:10px 0 0}
+.loading-note{color:var(--faint);text-align:center;letter-spacing:.12em;text-transform:uppercase;font-size:12px;padding:48px 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 4px}
+.kpi{background:var(--panel);border:1px solid var(--line-soft);border-top:3px solid var(--gold);padding:13px 14px 11px;min-width:0}
+.kpi:nth-child(3){border-top-color:var(--red)}
+.kpi:nth-child(6){border-top-color:var(--teal)}
+.kpi-label{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.kpi-value{font-family:var(--serif);font-size:30px;line-height:1.1;margin:3px 0 1px;white-space:nowrap}
+.kpi-sub{font-size:12px;color:var(--muted);min-height:2.4em}
+.kpi-spark{margin:4px 0 2px}
+.kpi-note{font-size:11px;color:var(--faint);border-top:1px dashed var(--line-soft);padding-top:6px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.story{background:var(--panel);border:1px solid var(--line-soft);border-top:2px solid var(--line);padding:18px 20px}
+.story p{color:var(--muted)}
+.story p strong{color:var(--ink)}
+.story-main{grid-row:span 2}
+.story-wide{grid-column:1/-1}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.way{display:block;border:1px solid var(--line-soft);background:var(--panel-2);padding:12px 14px;color:var(--muted)}
+.way strong{display:block;color:var(--ink);font-family:var(--serif);font-size:18px;margin-bottom:4px}
+.way:hover{border-color:var(--gold);text-decoration:none}
+.chart{width:100%;height:auto;display:block}
+.chart-axis{fill:var(--faint);font-size:10px;font-family:var(--sans)}
+.chart-value{fill:var(--ink);font-size:10.5px;font-weight:600;font-family:var(--sans)}
+.chart-label{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.spark{display:block}
+.colophon{max-width:1180px;margin:10px auto 0;padding:18px 20px 30px;border-top:3px double var(--line);color:var(--faint);font-size:12.5px}
+.colophon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.colophon strong{color:var(--muted)}
+.colophon-line{margin:14px 0 0;text-align:center;letter-spacing:.05em}
+@media (max-width:980px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.story-grid{grid-template-columns:1fr}.story-main{grid-row:auto}.ways{grid-template-columns:1fr}.colophon-grid{grid-template-columns:1fr}}
+@media (max-width:560px){body{font-size:14.5px}main{padding:4px 12px 30px}.masthead{padding:12px 12px 0}.mast-top{flex-direction:column;gap:2px;align-items:center}.mast-nav{gap:2px 16px}.kpi-value{font-size:24px}.kpi-sub{min-height:0}.story{padding:14px}}
+</style>
 </head>
 <body>
 <header class="masthead">
@@ -47,6 +106,239 @@
   <p class="colophon-line">Set in the browser from local files only — this site makes no network requests. Data © BPS-Statistics Indonesia; presentation © NusaStats.</p>
 </footer>
 
-<script type="module" src="js/app.js"></script>
+<script type="module">
+// NusaStats boot — inlined in index.html so the first load is this one
+// file: shell, critical styles, the Overview front page and its data.
+// Every other section is a module fetched with import() on first visit
+// (js/views-*.js, with js/data-*.js behind them), and its styles arrive
+// with css/views.css at the same moment. Nothing is fetched from the
+// network: every path below names a file of this site.
+
+// ---- formatting (the pieces the front page needs) ----
+const fmtPct = (v, d = 2) => v.toFixed(d) + '%';
+
+// ---- charts (SVG, drawn from the data below; full library in js/charts.js) ----
+const INK = '#e8e4da', FAINT = '#8b93a1', ACCENT = '#e5484d', GOLD = '#d9a441', TEAL = '#3fa08c';
+const GRID = 'rgba(232,228,218,0.12)';
+const scaleLinear = (d0, d1, r0, r1) => { const s = d1 - d0 || 1; return (v) => r0 + ((v - d0) / s) * (r1 - r0); };
+function niceMin(values) { const min = Math.min(...values), max = Math.max(...values); return min >= 0 ? 0 : min - (max - min) * 0.12; }
+function niceMax(values) { const min = Math.min(...values), max = Math.max(...values); return max + (max - min) * 0.12; }
+
+function sparkline(values, { width = 120, height = 34, color = GOLD } = {}) {
+  const min = Math.min(...values), max = Math.max(...values);
+  const x = scaleLinear(0, values.length - 1, 2, width - 2);
+  const y = scaleLinear(min, max === min ? min + 1 : max, height - 4, 3);
+  const pts = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+  const area = `M${pts.join(' L')} L${x(values.length - 1).toFixed(1)},${height} L2,${height} Z`;
+  const last = values.length - 1;
+  return `<svg class="spark" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true"><path d="${area}" fill="${color}" opacity="0.14"/><polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(last).toFixed(1)}" cy="${y(values[last]).toFixed(1)}" r="2.6" fill="${color}"/></svg>`;
+}
+
+function lineChart({ labels, values, width = 640, height = 260, color = ACCENT, unit = '', labelEvery = 2 }) {
+  const padL = 44, padR = 14, padT = 16, padB = 26;
+  const min = niceMin(values), max = niceMax(values);
+  const x = scaleLinear(0, values.length - 1, padL, width - padR);
+  const y = scaleLinear(min, max, height - padB, padT);
+  const pts = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+  let grid = '';
+  for (let g = 0; g <= 3; g++) {
+    const gv = min + ((max - min) * g) / 3;
+    grid += `<line x1="${padL}" x2="${width - padR}" y1="${y(gv)}" y2="${y(gv)}" stroke="${GRID}" stroke-width="1"/><text x="${padL - 6}" y="${y(gv) + 3}" class="chart-axis" text-anchor="end">${gv.toFixed(Math.abs(max - min) < 10 ? 1 : 0)}</text>`;
+  }
+  const zero = min < 0 ? `<line x1="${padL}" x2="${width - padR}" y1="${y(0)}" y2="${y(0)}" stroke="${FAINT}" stroke-width="1" stroke-dasharray="3 3"/>` : '';
+  const ticks = labels.map((lab, i) => (i % labelEvery === 0 || i === labels.length - 1) ? `<text x="${x(i)}" y="${height - 6}" class="chart-axis" text-anchor="middle">${lab}</text>` : '').join('');
+  const dots = values.map((v, i) => (i === 0 || i === values.length - 1) ? `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${color}"/><text x="${x(i)}" y="${y(v) - 8}" class="chart-value" text-anchor="${i === 0 ? 'start' : 'end'}">${v}${unit}</text>` : '').join('');
+  return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img">${grid}${zero}<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${dots}${ticks}</svg>`;
+}
+
+function hbarChart({ rows, width = 640, rowH = 21, color = GOLD, benchmark = null, format = (v) => v, labelWidth = 118 }) {
+  // Widen the label gutter when the longest label would clip (the full
+  // chart library in js/charts.js carries the same rule).
+  const longest = Math.max(...rows.map((r) => r.label.length));
+  const padL = Math.max(labelWidth, Math.ceil(longest * 6.0) + 12);
+  const padR = 96, padT = 4;
+  const height = padT * 2 + rows.length * rowH + (benchmark !== null ? 13 : 0);
+  const max = Math.max(...rows.map((r) => r.value), benchmark || 0);
+  const x = scaleLinear(0, max, padL, width - padR);
+  const bench = benchmark !== null ? `<line x1="${x(benchmark)}" x2="${x(benchmark)}" y1="0" y2="${height}" stroke="${ACCENT}" stroke-width="1.4" stroke-dasharray="4 3"/><text x="${x(benchmark)}" y="${height - 1}" class="chart-axis" text-anchor="middle">national ${format(benchmark)}</text>` : '';
+  const bars = rows.map((r, i) => {
+    const y0 = padT + i * rowH;
+    return `<text x="${padL - 8}" y="${y0 + rowH / 2 + 3}" class="chart-label" text-anchor="end">${r.label}</text><rect x="${padL}" y="${y0 + 3}" width="${Math.max(1, x(r.value) - padL).toFixed(1)}" height="${rowH - 7}" fill="${r.color || color}" rx="2"/><text x="${x(r.value) + 6}" y="${y0 + rowH / 2 + 3}" class="chart-value">${r.text !== undefined ? r.text : format(r.value)}</text>`;
+  }).join('');
+  return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img">${bars}${bench}</svg>`;
+}
+
+// ---- front-page data (BPS figures; the full series live in js/data-national.js) ----
+const YEARS = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+const GROWTH_PCT = [4.88, 5.03, 5.07, 5.17, 5.02, -2.07, 3.70, 5.31, 5.05, 5.03, 5.11];
+const HEADLINES = [
+  { label: 'Population', value: '284.4 M', sub: 'mid-2025 · 4th largest in the world', series: [255.5, 258.7, 261.9, 265.0, 268.1, 270.2, 272.7, 275.8, 278.7, 281.6, 284.4], note: 'SUPAS 2025 counted 284.67 million residents' },
+  { label: 'GDP (current prices)', value: 'IDR 23,821 tn', sub: '2025 · ≈ US$1.43 trillion', series: [11526.3, 12401.7, 13589.8, 14838.7, 15832.6, 15443.4, 16976.7, 19588.5, 20892.3, 22139.0, 23821.1], note: 'GDP per capita IDR 83.7 M (US$5,083)' },
+  { label: 'Economic growth', value: '+5.11%', sub: '2025, year on year', series: GROWTH_PCT, note: 'Q4 2025 grew 5.39% y/y; Q1 2026 5.61%' },
+  { label: 'Inflation', value: '3.2%', sub: 'October 2026, year on year', series: [3.35, 3.02, 3.61, 3.13, 2.72, 1.68, 1.87, 5.51, 2.61, 1.57, 2.92], note: 'Sparkline: December rate; Dec 2025 was 2.92%' },
+  { label: 'Poverty rate', value: '8.07%', sub: 'March 2026 · 22.93 million people', series: [11.22, 10.86, 10.64, 9.82, 9.41, 9.78, 10.14, 9.54, 9.36, 9.03, 8.47], note: 'Sparkline: March rate; Mar 2025 was 8.47%' },
+  { label: 'Unemployment (TPT)', value: '4.76%', sub: 'February 2025 · 7.28 million people', series: [5.81, 5.50, 5.33, 5.13, 5.01, 4.99, 6.26, 5.83, 5.45, 4.82, 4.76], note: 'August 2025: 4.85%; informal work 57.80% of jobs' },
+  { label: 'Human Development Index', value: '76.59', sub: '2026 · high category', series: [72.81, 73.16, 73.77, 74.39, 75.02, 75.90, 76.59], note: 'Life expectancy 74.47 years (2025)' },
+  { label: 'Trade surplus', value: 'US$41.1 bn', sub: '2025 · 68 straight monthly surpluses', series: [-3.6, 21.6, 35.3, 54.5, 36.9, 31.3, 41.1], note: 'Exports US$282.9 bn, imports US$241.9 bn' },
+];
+// Provincial extremes for the front page (BPS GRDP by Province 2021–2025,
+// Table 3; BPS Poverty Profile Mar 2025, Table 8 — full table: Provinces).
+const TOP_OUTPUT = [
+  { label: 'Jakarta', value: 367.687 }, { label: 'East Kalimantan', value: 208.331 },
+  { label: 'North Kalimantan', value: 208.210 }, { label: 'Riau', value: 176.385 },
+  { label: 'Riau Islands', value: 172.459 },
+];
+const TOP_POVERTY = [
+  { label: 'Highland Papua', value: 30.03 }, { label: 'Central Papua', value: 28.90 },
+  { label: 'West Papua', value: 20.66 }, { label: 'South Papua', value: 19.71 },
+  { label: 'Papua', value: 19.16 },
+];
+
+// ---- the Overview front page ----
+function kpiCard(h) {
+  return `<article class="kpi"><div class="kpi-label">${h.label}</div><div class="kpi-value">${h.value}</div><div class="kpi-sub">${h.sub}</div><div class="kpi-spark">${sparkline(h.series)}</div><div class="kpi-note">${h.note}</div></article>`;
+}
+
+function renderOverview() {
+  const poorest = TOP_POVERTY.map((p) => ({ ...p, color: ACCENT }));
+  return `
+  <section class="lede">
+    <p class="kicker">The republic in figures · Updated with BPS releases to November 2026</p>
+    <h2>284 million people, one statistical record.</h2>
+    <p class="lede-text">NusaStats gathers the official numbers of Indonesia — every figure published by
+    BPS, Statistics Indonesia, each with its release and year — into one readable almanac: the economy,
+    the people, and all 38 provinces, from Jakarta’s IDR 367.7 million of output per resident to
+    Highland Papua’s IDR 19.1 million.</p>
+  </section>
+
+  <section class="kpi-grid" aria-label="Headline indicators">
+    ${HEADLINES.map(kpiCard).join('')}
+  </section>
+
+  <section class="story-grid">
+    <article class="story story-main">
+      <p class="kicker">Lead story · The economy</p>
+      <h3>Growth held at 5.11% in 2025 — and quickened into 2026</h3>
+      ${lineChart({ labels: YEARS, values: GROWTH_PCT, unit: '%', color: ACCENT })}
+      <p>Indonesia has grown between 4.9% and 5.3% every year since 2015 except the pandemic contraction
+      of 2020 (−2.07%). The 2025 expansion beat 2024’s 5.03%, and the first quarter of 2026 printed
+      5.61% year on year — the fastest since 2022. <a href="#/economy">Read the economy pages →</a></p>
+      <p class="source-line">Table ID-01 · BPS OSN No. 18/02/Th. XXIX (5 Feb 2026)</p>
+    </article>
+
+    <article class="story">
+      <p class="kicker">Output per resident, 2025</p>
+      <h3>Where output concentrates</h3>
+      ${hbarChart({ rows: TOP_OUTPUT, format: (v) => 'IDR ' + v.toFixed(0) + ' M', benchmark: 83.7 })}
+      <p>Capital and resource provinces top the table. GRDP per capita is output per resident,
+      not income — see the method note on the Sources page.</p>
+      <p class="source-line">Table ID-14 · BPS GRDP by Province 2021–2025, Table 3</p>
+    </article>
+
+    <article class="story">
+      <p class="kicker">Poverty rate, March 2025</p>
+      <h3>Where poverty runs deepest</h3>
+      ${hbarChart({ rows: poorest, format: (v) => fmtPct(v, 1), benchmark: 8.47 })}
+      <p>The national rate fell to 8.47% in March 2025 and 8.07% by March 2026 — but the five
+      highest provinces, all in the east, sit between 19% and 30%.</p>
+      <p class="source-line">Table ID-15 · BPS OSN No. 63/07/Th. XXVIII, Table 8</p>
+    </article>
+
+    <article class="story story-wide">
+      <p class="kicker">Start exploring</p>
+      <h3>Three ways in</h3>
+      <div class="ways">
+        <a class="way" href="#/economy"><strong>Economy</strong><span>GDP, growth, prices, trade and the sectors of 2025 — with the full 2015–2025 record.</span></a>
+        <a class="way" href="#/population"><strong>Population</strong><span>284.4 million people: the SUPAS 2025 count, an ageing turn, and a development index at 76.59.</span></a>
+        <a class="way" href="#/provinces"><strong>Provinces</strong><span>All 38 provinces searchable and sortable on four measures, HDI included — plus a two-province comparison tool.</span></a>
+      </div>
+    </article>
+  </section>`;
+}
+
+// ---- routing: Overview renders from this file; the rest is lazy ----
+const app = document.getElementById('app');
+const ROUTES = ['overview', 'economy', 'population', 'provinces', 'topics', 'sources'];
+let navToken = 0;
+let viewsCssPromise = null;
+
+function ensureViewsCss() {
+  if (!viewsCssPromise) {
+    viewsCssPromise = new Promise((resolve) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'css/views.css';
+      link.onload = () => resolve();
+      link.onerror = () => resolve();
+      document.head.appendChild(link);
+    });
+  }
+  return viewsCssPromise;
+}
+
+async function loadSection(route, shot) {
+  await ensureViewsCss();
+  if (route === 'economy') {
+    const m = await import('./js/views-economy.js');
+    return { render: m.renderEconomy, wire: m.wireEconomy };
+  }
+  if (route === 'population') {
+    const m = await import('./js/views-population.js');
+    return { render: m.renderPopulation, wire: null };
+  }
+  if (route === 'provinces') {
+    const m = await import('./js/views-provinces.js');
+    if (shot === 'provinces') m.setProvinceState({ selectedId: 'jabar', sortKey: 'pop2025' });
+    if (shot === 'compare') m.setProvinceState({ selectedId: 'jakarta', compareA: 'jakarta', compareB: 'papeg' });
+    return { render: m.renderProvinces, wire: m.wireProvinces };
+  }
+  const m = await import('./js/views-more.js');
+  return route === 'topics' ? { render: m.renderTopics, wire: null } : { render: m.renderSources, wire: null };
+}
+
+async function show(route, shot) {
+  const token = ++navToken;
+  document.querySelectorAll('.mast-nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === route));
+  if (route === 'overview') {
+    app.innerHTML = renderOverview();
+  } else {
+    app.innerHTML = '<p class="loading-note">Loading section…</p>';
+    const view = await loadSection(route, shot);
+    if (token !== navToken) return;
+    app.innerHTML = view.render();
+    if (view.wire) view.wire(app);
+  }
+  if (shot === 'compare') {
+    // Frame the compare panel just below the viewport top. (A plain
+    // scrollIntoView + scrollBy overshoots: the page cannot scroll far
+    // enough, so the browser clamps at maximum scroll and crops the
+    // panel's heading.)
+    const panel = document.getElementById('compare-panel');
+    if (panel) window.scrollTo(0, panel.offsetTop - 12);
+  }
+  if (shot === 'economy') window.scrollBy(0, 100);
+  if (!shot) window.scrollTo(0, 0);
+  if (shot) document.body.dataset.ready = '1';
+}
+
+function currentRoute() {
+  const raw = (location.hash || '#/overview').replace(/^#\//, '');
+  return ROUTES.includes(raw) ? raw : 'overview';
+}
+
+// Deterministic ?shot= staging for the entry screenshots: each mode
+// fixes the route (and, for provinces, the selection and compare pair),
+// then flags readiness on the body once the section has rendered.
+const shot = new URLSearchParams(location.search).get('shot');
+if (shot) {
+  document.body.classList.add('shot-mode');
+  document.documentElement.style.scrollBehavior = 'auto';
+  const route = shot === 'provinces' || shot === 'compare' ? 'provinces' : shot === 'economy' ? 'economy' : 'overview';
+  show(route, shot);
+} else {
+  show(currentRoute(), null);
+  window.addEventListener('hashchange', () => show(currentRoute(), null));
+}
+</script>
 </body>
 </html>

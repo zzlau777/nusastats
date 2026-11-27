@@ -3,9 +3,10 @@
 
 import {
   YEARS_2015_2025, POPULATION_MIDYEAR_M, POVERTY_MARCH_PCT,
-  UNEMPLOYMENT_FEB_PCT, HDI_YEARS, HDI_INDEX,
+  UNEMPLOYMENT_FEB_PCT, HDI_YEARS, HDI_INDEX, LABOUR_AUG_2025,
 } from './data-national.js';
-import { lineChart, CHART_COLORS } from './charts.js';
+import { lineChart, hbarChart, CHART_COLORS } from './charts.js';
+import { fmtPct } from './format.js';
 
 export function renderPopulation() {
   return `
@@ -55,5 +56,24 @@ export function renderPopulation() {
       vocational-school graduates at 8.0% by education.</p>
       <p class="source-line">Table ID-09 · BPS Sakernas, February 2025 round (5 May 2025).</p>
     </article>
-  </div>`;
+  </div>
+
+  <article class="panel">
+    <div class="panel-head"><h3>The labour market in August 2025 — the fuller picture</h3></div>
+    <div class="detail-grid">
+      <div class="stat"><span class="stat-label">Labour force</span><strong>${LABOUR_AUG_2025.labourForceM.toFixed(2)} M</strong><span class="stat-note">${LABOUR_AUG_2025.employedM.toFixed(2)} M employed</span></div>
+      <div class="stat"><span class="stat-label">Participation (TPAK)</span><strong>${fmtPct(LABOUR_AUG_2025.participationPct)}</strong><span class="stat-note">Men ${fmtPct(LABOUR_AUG_2025.participationMenPct, 1)} · women ${fmtPct(LABOUR_AUG_2025.participationWomenPct, 1)}</span></div>
+      <div class="stat"><span class="stat-label">Average employee wage</span><strong>IDR ${LABOUR_AUG_2025.averageWageIdrM.toFixed(2)} M</strong><span class="stat-note">Per month, +${LABOUR_AUG_2025.wageGrowthPct}% on August 2024</span></div>
+      <div class="stat"><span class="stat-label">Informal work</span><strong>${fmtPct(LABOUR_AUG_2025.informalSharePct)}</strong><span class="stat-note">Formal work ${fmtPct(LABOUR_AUG_2025.formalSharePct)} of the employed</span></div>
+      <div class="stat"><span class="stat-label">Youth unemployment, 15–24</span><strong>${fmtPct(LABOUR_AUG_2025.youthUnemploymentPct)}</strong><span class="stat-note">Against ${fmtPct(LABOUR_AUG_2025.unemploymentPct)} at all ages</span></div>
+    </div>
+    <div class="labour-chart">
+      <h4>Where the jobs are — employment by sector, August 2025</h4>
+      ${hbarChart({ rows: LABOUR_AUG_2025.sectors.map((s) => ({ label: s.name, value: s.share })), format: (v) => fmtPct(v), labelWidth: 210 })}
+    </div>
+    <p>Agriculture still employs more than a quarter of all workers, and ${fmtPct(LABOUR_AUG_2025.partTimeSharePct, 1)} of the
+    employed work part-time. The August round is the survey’s detailed cut; the February round above is the
+    one that yields the long provincial series.</p>
+    <p class="source-line">Table ID-13 · BPS OSN No. 103/11/Th. XXVIII (5 Nov 2025); sector shares from BPS Labour Market Indicators, August 2025. “All other sectors” is the residual of the three published shares (derived).</p>
+  </article>`;
 }

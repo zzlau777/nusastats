@@ -24,9 +24,3 @@ export function fmtIdrM(value) {
 export function esc(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
-
-export function deltaChip(current, previous, unit = '%') {
-  const d = current - previous;
-  const arrow = d > 0 ? '▲' : d < 0 ? '▼' : '■';
-  return `<span class="delta ${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${arrow} ${Math.abs(d).toFixed(2)}${unit}</span>`;
-}

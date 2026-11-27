@@ -18,17 +18,28 @@ number, and a Sources page naming the BPS release behind each one.
   IDR 23,821 trillion, growth 5.11%, inflation, poverty, unemployment, HDI 76.59, trade surplus),
   the lead growth story, and the provincial extremes.
 - **Economy** — GDP 2015–2025 with a switchable chart (level / growth / per capita), the 2025
-  sector structure, December inflation series, and the five-year run of trade surpluses.
+  sector structure, GDP by expenditure (households 53.88% of GDP), an anatomy of the
+  December 2025 inflation print (food group +4.58%), the five-year run of trade surpluses, and
+  the 2025 export mix (manufacturing 80.27% of exports).
 - **Population & society** — the SUPAS 2025 count (284,667,253), poverty down to 8.07% by
-  March 2026, Sakernas labour data, and the HDI path to 76.59.
+  March 2026, Sakernas labour data, the HDI path to 76.59, and a full August 2025 labour-market
+  panel (participation 70.59%, average wage IDR 3.33 M, informal work 57.80%, jobs by sector).
 - **Provinces explorer** — all **38 provinces** in one searchable, sortable, island-filterable
-  table (SUPAS 2025 population, BPS GRDP per capita 2024–2025, SUSENAS March 2025 poverty),
-  a per-province detail panel, and a **two-province comparison tool** with winner highlighting
-  and paired charts.
+  table (SUPAS 2025 population, BPS GRDP per capita 2024–2025, SUSENAS March 2025 poverty,
+  **HDI 2025**), a per-province detail panel, and a **two-province comparison tool** with winner
+  highlighting and paired charts.
 - **Topics** — five short briefings: the 2026 price spike, informal work behind low
   unemployment, the east–west output gap, the demographic dividend window, and the trade split.
-- **Sources & method** — the nine BPS releases behind the site, with method notes (including
+- **Sources & method** — the ten BPS releases behind the site, with method notes (including
   why GRDP per capita is output per resident, not income).
+
+## Performance shape
+
+The first load is `app/index.html` alone: the shell, its critical styles, the Overview front
+page and the boot router are inlined in that one file. Every other section is a module fetched
+with `import()` on first visit (counted as "loaded later", not in the first load), with its
+styles in `app/css/views.css`. Source stays split by job: `js/data-*.js` hold the BPS figures,
+`js/views-*.js` render one section each, `js/charts.js` and `js/format.js` are the shared kit.
 
 ## Data provenance
 
@@ -58,8 +69,8 @@ the PNG/JPEG headers themselves — then writes `dossier.json` with the vendored
 ## Screenshots
 
 `shots.json` lists the four staged views in `screenshots/` (deterministic `?shot=` modes in
-`app/js/app.js`): the overview front page, the province explorer, the Jakarta vs Highland Papua
-comparison, and a 390×844 phone view.
+the boot script in `app/index.html`): the overview front page, the Jakarta vs Highland Papua
+province comparison, the economy section with its switchable GDP chart, and a 390×844 phone view.
 
 ## License
 
