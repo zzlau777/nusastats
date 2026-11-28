@@ -74,13 +74,25 @@ function compareHtml() {
     { label: 'HDI 2025', av: a.hdi2025.toFixed(2), bv: b.hdi2025.toFixed(2), aw: a.hdi2025 > b.hdi2025, bw: b.hdi2025 > a.hdi2025 },
     { label: 'Poor residents (derived)', av: fmtMillions(poorEstimate(a)), bv: fmtMillions(poorEstimate(b)), aw: false, bw: false },
   ];
-  const chartRows = [
-    { label: `${a.name} · GRDP pc`, value: a.grdpPc2025, text: fmtIdrM(a.grdpPc2025), color: CHART_COLORS.GOLD },
-    { label: `${b.name} · GRDP pc`, value: b.grdpPc2025, text: fmtIdrM(b.grdpPc2025), color: CHART_COLORS.TEAL },
-    { label: `${a.name} · HDI`, value: a.hdi2025, text: a.hdi2025.toFixed(2), color: CHART_COLORS.GOLD },
-    { label: `${b.name} · HDI`, value: b.hdi2025, text: b.hdi2025.toFixed(2), color: CHART_COLORS.TEAL },
-    { label: `${a.name} · poverty`, value: a.poverty, text: fmtPct(a.poverty, 1), color: CHART_COLORS.GOLD },
-    { label: `${b.name} · poverty`, value: b.poverty, text: fmtPct(b.poverty, 1), color: CHART_COLORS.TEAL },
+  // One mini-chart per measure, each on its own scale: GRDP per capita
+  // (hundreds of IDR millions), HDI (0–100) and poverty (%) differ by
+  // orders of magnitude, so a single shared axis made the smaller
+  // measures unreadable and implied cross-measure comparisons that do
+  // not exist. Within a measure the two bars share one scale and are
+  // directly comparable; the note under the charts says exactly that.
+  const chartGroups = [
+    { title: 'GRDP per capita 2025 · IDR million', rows: [
+      { label: a.name, value: a.grdpPc2025, text: fmtIdrM(a.grdpPc2025), color: CHART_COLORS.GOLD },
+      { label: b.name, value: b.grdpPc2025, text: fmtIdrM(b.grdpPc2025), color: CHART_COLORS.TEAL },
+    ] },
+    { title: 'HDI 2025 · index, 0–100', rows: [
+      { label: a.name, value: a.hdi2025, text: a.hdi2025.toFixed(2), color: CHART_COLORS.GOLD },
+      { label: b.name, value: b.hdi2025, text: b.hdi2025.toFixed(2), color: CHART_COLORS.TEAL },
+    ] },
+    { title: 'Poverty rate, Mar 2025 · % of residents', rows: [
+      { label: a.name, value: a.poverty, text: fmtPct(a.poverty, 1), color: CHART_COLORS.GOLD },
+      { label: b.name, value: b.poverty, text: fmtPct(b.poverty, 1), color: CHART_COLORS.TEAL },
+    ] },
   ];
   return `
     <div class="compare-table-wrap">
@@ -89,7 +101,8 @@ function compareHtml() {
         <tbody>${rows.map((r) => `<tr><td>${r.label}</td><td class="${r.aw ? 'win' : ''}">${r.av}</td><td class="${r.bw ? 'win' : ''}">${r.bv}</td></tr>`).join('')}</tbody>
       </table>
     </div>
-    ${hbarChart({ rows: chartRows, labelWidth: 176 })}
+    ${chartGroups.map((g) => `<h4>${esc(g.title)}</h4>${hbarChart({ rows: g.rows, labelWidth: 176 })}`).join('')}
+    <p class="source-line">Each measure is drawn on its own scale — compare the two provinces within a measure; bar lengths are not comparable across measures.</p>
     <p class="compare-verdict">${esc(a.name)} produces <strong>${(a.grdpPc2025 / b.grdpPc2025).toFixed(1)}×</strong> the output
     per resident of ${esc(b.name)}; ${esc(a.pop2025 > b.pop2025 ? a.name : b.name)} is home to
     <strong>${(Math.max(a.pop2025, b.pop2025) / Math.min(a.pop2025, b.pop2025)).toFixed(1)}×</strong> as many people.</p>`;

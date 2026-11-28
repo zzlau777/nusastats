@@ -29,8 +29,10 @@ export function wireEconomy(root) {
 
 export function renderEconomy() {
   const sectors = GDP_SECTORS_2025.map((s) => ({ label: s.name, value: s.share }));
-  const expenditure = GDP_EXPENDITURE_2025.filter((e) => e.share !== null)
+  const expenditureShare = GDP_EXPENDITURE_2025.filter((e) => e.share !== null)
     .map((e) => ({ label: e.name, value: e.share }));
+  const expenditureGrowth = GDP_EXPENDITURE_2025
+    .map((e) => ({ label: e.name, value: e.growth }));
   const exportMix = EXPORT_STRUCTURE_2025.map((s) => ({ label: s.name, value: s.share }));
   const cpiAnatomy = CPI_ANATOMY_DEC_2025.map((c) => ({ label: c.name, value: c.value }));
   return `
@@ -77,12 +79,15 @@ export function renderEconomy() {
   <div class="two-col">
     <article class="panel">
       <h3>Who does the spending — GDP by expenditure, 2025</h3>
-      ${hbarChart({ rows: expenditure, format: (v) => fmtPct(v), labelWidth: 168 })}
+      <h4>Share of GDP, %</h4>
+      ${hbarChart({ rows: expenditureShare, format: (v) => fmtPct(v), labelWidth: 168 })}
+      <h4>Growth in 2025, % year on year</h4>
+      ${hbarChart({ rows: expenditureGrowth, format: (v) => fmtSignedPct(v), labelWidth: 168 })}
       <p>Households account for <strong>53.88%</strong> of GDP and grew 4.98% in 2025, contributing 2.62 of the
       5.11 growth points. Fixed investment took 28.77% and grew 5.09% — its fastest since 2019 — while
       exports of goods and services were the fastest-growing component of all, up
       <strong>${fmtSignedPct(7.03)}</strong>. Together, consumption and investment are 82.65% of the economy.</p>
-      <p class="source-line">Table ID-10 · BPS OSN No. 18/02/Th. XXIX (5 Feb 2026), GDP by expenditure at current prices.</p>
+      <p class="source-line">Table ID-10 · BPS OSN No. 18/02/Th. XXIX (5 Feb 2026), GDP by expenditure at current prices. The source table reports shares for household consumption and fixed investment; all four components appear in the growth chart.</p>
     </article>
 
     <article class="panel">
@@ -96,7 +101,7 @@ export function renderEconomy() {
   </div>
 
   <article class="panel">
-    <div class="panel-head"><h3>Trade: five years of surplus</h3></div>
+    <div class="panel-head"><h3>Trade: six straight years of surplus</h3></div>
     ${barChart({ labels: TRADE_YEARS, values: TRADE_BALANCE_USD_BN, color: CHART_COLORS.TEAL, unit: '' })}
     <p>In 2025 exports rose 6.15% to <strong>US$${EXPORTS_2025_USD_BN} billion</strong> while imports rose 2.83% to
     <strong>US$${IMPORTS_2025_USD_BN} billion</strong>, leaving a surplus of <strong>US$41.05 billion</strong> — December 2025 was the
