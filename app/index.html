@@ -65,6 +65,14 @@ h3{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0 0 8px}
 .colophon-line{margin:14px 0 0;text-align:center;letter-spacing:.05em}
 @media (max-width:980px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.story-grid{grid-template-columns:1fr}.story-main{grid-row:auto}.ways{grid-template-columns:1fr}.colophon-grid{grid-template-columns:1fr}}
 @media (max-width:560px){body{font-size:14.5px}main{padding:4px 12px 30px}.masthead{padding:12px 12px 0}.mast-top{flex-direction:column;gap:2px;align-items:center}.mast-nav{gap:2px 16px}.kpi-value{font-size:24px}.kpi-sub{min-height:0}.story{padding:14px}}
+/* Shot staging only (the ?shot= captures): a slightly tighter masthead
+   so each fixed-height frame holds more of the section it shows. Normal
+   browsing never carries the shot-mode class. */
+body.shot-mode .masthead{padding-top:8px}
+body.shot-mode .mast-top{display:none}
+body.shot-mode .mast-title{font-size:50px;margin:6px 0 0}
+body.shot-mode .mast-tag{margin-bottom:8px}
+body.shot-mode .lede,body.shot-mode .page-head{padding-top:14px}
 </style>
 </head>
 <body>
@@ -250,7 +258,7 @@ function renderOverview() {
       <div class="ways">
         <a class="way" href="#/economy"><strong>Economy</strong><span>GDP, growth, prices, trade and the sectors of 2025 — with the full 2015–2025 record.</span></a>
         <a class="way" href="#/population"><strong>Population</strong><span>284.4 million people: the SUPAS 2025 count, an ageing turn, and a development index at 76.59.</span></a>
-        <a class="way" href="#/provinces"><strong>Provinces</strong><span>All 38 provinces searchable and sortable on four measures, HDI included — plus a two-province comparison tool.</span></a>
+        <a class="way" href="#/provinces"><strong>Provinces</strong><span>All 38 provinces on one map, searchable and sortable on four measures, HDI included — plus a two-province comparison tool.</span></a>
       </div>
     </article>
   </section>`;
@@ -316,7 +324,7 @@ async function show(route, shot) {
     const panel = document.getElementById('compare-panel');
     if (panel) window.scrollTo(0, panel.offsetTop - 12);
   }
-  if (shot === 'economy') window.scrollBy(0, 100);
+  if (shot === 'economy') window.scrollBy(0, 8);
   if (!shot) window.scrollTo(0, 0);
   if (shot) document.body.dataset.ready = '1';
 }
@@ -333,7 +341,7 @@ const shot = new URLSearchParams(location.search).get('shot');
 if (shot) {
   document.body.classList.add('shot-mode');
   document.documentElement.style.scrollBehavior = 'auto';
-  const route = shot === 'provinces' || shot === 'compare' ? 'provinces' : shot === 'economy' ? 'economy' : 'overview';
+  const route = shot === 'provinces' || shot === 'compare' ? 'provinces' : shot === 'economy' ? 'economy' : shot === 'population' ? 'population' : 'overview';
   show(route, shot);
 } else {
   show(currentRoute(), null);

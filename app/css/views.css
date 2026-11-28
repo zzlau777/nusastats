@@ -36,6 +36,23 @@
 }
 .control input:focus, .control select:focus { outline: 2px solid var(--gold); outline-offset: 0; }
 
+/* ---------- Province tile-grid map ---------- */
+.prov-map { display: block; width: 100%; max-width: 680px; margin: 8px auto 0; }
+.prov-map .tile { cursor: pointer; }
+.prov-map .tile rect { stroke: rgba(11, 14, 19, 0.55); stroke-width: 1; }
+.prov-map .tile:hover rect { stroke: var(--ink); stroke-width: 1.6; }
+.prov-map .tile:focus rect { stroke: var(--ink); stroke-width: 1.6; }
+.prov-map .tile.sel rect { stroke: var(--gold); stroke-width: 2.6; }
+.prov-map .tile text { font: 700 10.5px var(--sans); pointer-events: none; }
+.map-legend {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 8px; margin-top: 10px; color: var(--faint); font-size: 11.5px;
+}
+.map-legend .swatches { display: flex; gap: 2px; }
+.map-legend .swatches i { display: block; width: 26px; height: 9px; border-radius: 2px; }
+.map-readout { text-align: center; margin: 8px 0 0; color: var(--muted); }
+.map-readout strong { color: var(--ink); }
+
 /* ---------- Province table ---------- */
 .table-scroll { overflow-x: auto; }
 .prov-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 700px; }

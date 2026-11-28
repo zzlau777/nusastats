@@ -24,10 +24,12 @@ number, and a Sources page naming the BPS release behind each one.
 - **Population & society** — the SUPAS 2025 count (284,667,253), poverty down to 8.07% by
   March 2026, Sakernas labour data, the HDI path to 76.59, and a full August 2025 labour-market
   panel (participation 70.59%, average wage IDR 3.33 M, informal work 57.80%, jobs by sector).
-- **Provinces explorer** — all **38 provinces** in one searchable, sortable, island-filterable
-  table (SUPAS 2025 population, BPS GRDP per capita 2024–2025, SUSENAS March 2025 poverty,
-  **HDI 2025**), a per-province detail panel, and a **two-province comparison tool** with winner
-  highlighting and paired charts.
+- **Provinces explorer** — all **38 provinces** on a **tile-grid choropleth map** (one square
+  per province at its approximate position, coloured by GRDP per capita, population, poverty
+  or **HDI 2025**, clickable into the detail panel), in one searchable, sortable,
+  island-filterable table (SUPAS 2025 population, BPS GRDP per capita 2024–2025, SUSENAS
+  March 2025 poverty), a per-province detail panel, and a **two-province comparison tool**
+  with winner highlighting and paired charts.
 - **Topics** — five short briefings: the 2026 price spike, informal work behind low
   unemployment, the east–west output gap, the demographic dividend window, and the trade split.
 - **Sources & method** — the ten BPS releases behind the site, with method notes (including
@@ -69,8 +71,9 @@ the PNG/JPEG headers themselves — then writes `dossier.json` with the vendored
 ## Screenshots
 
 `shots.json` lists the four staged views in `screenshots/` (deterministic `?shot=` modes in
-the boot script in `app/index.html`): the overview front page, the Jakarta vs Highland Papua
-province comparison, the economy section with its switchable GDP chart, and a 390×844 phone view.
+the boot script in `app/index.html`): the overview front page, the provinces section with its
+tile-grid choropleth map, the economy section with its switchable GDP chart, and the
+population section at a 390×844 phone size.
 
 ## License
 

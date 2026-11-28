@@ -4,6 +4,7 @@
 // SUSENAS March 2025 poverty).
 
 import { PROVINCES, ISLANDS, NATIONAL_BENCHMARK, provinceById, rankOf } from './data-provinces.js';
+import { mapPanelHtml, wireMapPanel, syncMapSelection } from './map-provinces.js';
 import { hbarChart, CHART_COLORS } from './charts.js';
 import { fmtInt, fmtMillions, fmtPct, fmtIdrM, esc } from './format.js';
 
@@ -101,9 +102,14 @@ export function renderProvinces() {
     <p class="kicker">Section · Provinces</p>
     <h2>38 provinces, four official lenses</h2>
     <p class="lede-text">Population from SUPAS 2025, output per resident from BPS provincial GRDP,
-    poverty from SUSENAS March 2025, human development from the BPS HDI release. Search, filter by
-    island group, sort by any measure, click a province for its panel — then compare any two head to head.</p>
+    poverty from SUSENAS March 2025, human development from the BPS HDI release. Start with the map —
+    one square per province, coloured by the measure you pick — then search, sort, click a province
+    for its panel, and compare any two head to head.</p>
   </section>
+
+  <article class="panel" id="map-panel">
+    ${mapPanelHtml()}
+  </article>
 
   <article class="panel">
     <div class="controls">
@@ -161,6 +167,7 @@ function refresh(root) {
   root.querySelector('#prov-table').innerHTML = tableHtml();
   const sel = provinceById(state.selectedId) || PROVINCES[0];
   root.querySelector('#prov-detail').innerHTML = provinceDetailHtml(sel);
+  syncMapSelection(root, state.selectedId);
   root.querySelector('#compare-out').innerHTML = compareHtml();
   root.querySelectorAll('#prov-table tbody tr[data-id]').forEach((tr) => {
     tr.addEventListener('click', () => { state.selectedId = tr.dataset.id; refresh(root); });
@@ -176,6 +183,10 @@ export function wireProvinces(root) {
   on('#prov-dir', 'change', (e) => { state.sortDir = Number(e.target.value); refresh(root); });
   on('#compare-a', 'change', (e) => { state.compareA = e.target.value; refresh(root); });
   on('#compare-b', 'change', (e) => { state.compareB = e.target.value; refresh(root); });
+  wireMapPanel(root, {
+    selectedId: state.selectedId,
+    onSelect: (id) => { state.selectedId = id; refresh(root); },
+  });
   refresh(root);
 }
 
